@@ -8,16 +8,21 @@ file_path = './원본/한국언론진흥재단_뉴스빅데이터_메타데이�
 df = pd.read_csv(file_path, encoding='cp949')
 
 df['일자'] = df['일자'].astype(str)
+
 df_new_year = df[df['일자'].str.endswith('01-01') | df['일자'].str.endswith('0101')]
 
 print(f"✨ 새해 첫날 데이터 총 개수: {len(df_new_year)}건")
 print("-" * 50)
+
 
 # 3. '키워드' 컬럼에서 단어 추출 및 빈도 계산
 all_keywords = []
 
 # 결측치(NaN) 제거 후 처리
 keywords_series = df_new_year['키워드'].dropna()
+
+# print(keywords_series, type(keywords_series))
+
 
 for keywords in keywords_series:
     # 큰따옴표 제거 및 쉼표 기준으로 단어 분리
@@ -28,9 +33,12 @@ for keywords in keywords_series:
 # 4. 단어 빈도수 계산 (상위 30개)
 # 키, 값으로 묶어줌
 keyword_counts = Counter(all_keywords)
+print(f"{type(keyword_counts)} 꼭 확인하기")
+
 top_keywords = keyword_counts.most_common(30)
 
 print(top_keywords, type(top_keywords))
+
 
 # 5. 콘솔에 결과 출력
 print("📊 [새해 첫날] 가장 많이 언급된 핵심 키워드 Top 30")

@@ -13,7 +13,9 @@ file_path = './원본/한국언론진흥재단_뉴스빅데이터_메타데이�
 df = pd.read_csv(file_path, encoding='cp949')
 
 df['일자'] = df['일자'].astype(str)
-df_new_year = df[df['일자'].str.endswith('01-01') | df['일자'].str.endswith('0101')]
+df_new_year = df[
+        df['일자'].str.endswith('01-01') | df['일자'].str.endswith('0101')
+        ]
 
 print(f"✨ 새해 첫날 데이터 총 개수: {len(df_new_year)}건")
 print("-" * 50)
@@ -39,7 +41,7 @@ top_keywords = keyword_counts.most_common(30)
 # 시스템 환경(Windows / Mac / Linux)에 따라 자동으로 폰트를 지정합니다.
 os_name = platform.system()
 if os_name == 'Windows':
-    font_path = r'C:\Windows\Fonts\NanumGothic.ttf'  # 맑은 고딕
+    font_path = r'C:\Windows\Fonts\malgumbd.ttf'  # 맑은 고딕
 elif os_name == 'Darwin':  # Mac
     font_path = '/Library/Fonts/Arial Unicode.ttf'
 else:  # Linux (Colab 등)
@@ -53,6 +55,8 @@ font_name = font_manager.FontProperties(fname=font_path).get_name()
 rc('font', family=font_name)
 # 마이너스 기호 깨짐 방지
 plt.rcParams['axes.unicode_minus'] = False
+
+
 # 2. 워드 클라우드 객체 생성 및 빈도수 데이터 주입
 # keyword_counts는 앞서 만든 Counter({'단어': 빈도수}) 객체입니다.
 wordcloud = WordCloud(
